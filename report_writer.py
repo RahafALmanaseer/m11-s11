@@ -41,6 +41,8 @@ def render_chart(results: list[dict[str, Any]], chart_path: str) -> None:
 
 def render_report(results: list[dict[str, Any]], chart_relpath: str, report_path: str) -> None:
     """Write the Markdown report with table and chart reference."""
+    chart_relpath = chart_relpath.replace('\\', '/')
+    
     with open(report_path, 'w') as f:
         f.write("# Synthetic Load Profile Report\n\n")
         f.write(f"![Latency vs Load]({chart_relpath})\n\n")
